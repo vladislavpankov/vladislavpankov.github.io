@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vladislav Pankov— Backend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-base:    #0d1117;
+      --bg-surface: #161b22;
+      --bg-hover:   #1c2128;
+      --border:     #30363d;
+      --border-sub: #21262d;
+      --text-main:  #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim:   #484f58;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-rust: #f74c00;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 2rem;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .nav-logo { color: var(--accent-blue); font-weight: 700; }
+
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-muted); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-main); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text-muted);
+      transition: 0.2s;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── HERO ── */
+    #about {
+      padding: 5rem 2rem 3.5rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-green);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .eyebrow::before { content: '$ '; color: var(--text-muted); }
+
+    h1 {
+      font-family: var(--font-mono);
+      font-size: clamp(30px, 6vw, 52px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background: var(--accent-blue);
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+      margin-left: 4px;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-title {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--accent-blue);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 9px 20px;
+      border-radius: 6px;
+      transition: all 0.15s;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+    .btn-primary { background: #238636; color: #fff; }
+    .btn-primary:hover { background: #2ea043; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-blue);
+      border: 0.5px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent-blue); background: var(--bg-surface); }
+
+    /* ── SECTION ── */
+    section {
+      padding: 3rem 2rem;
+      border-top: 0.5px solid var(--border-sub);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-card {
+      background: var(--bg-surface);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      transition: border-color 0.15s;
+    }
+    .skill-card:hover { border-color: #58a6ff55; }
+
+    .skill-lang {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-rust   { background: #f74c00; }
+    .dot-linux  { background: #3fb950; }
+    .dot-python { background: #3572a5; }
+    .dot-c      { background: #a3b0bf; }
+    .dot-bash   { background: #f1e05a; }
+    .dot-git    { background: #f05032; }
+
+    .skill-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .proj-card {
+      background: var(--bg-surface);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      transition: border-color 0.15s, transform 0.15s;
+      position: relative;
+    }
+    .proj-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+
+    .proj-card.empty {
+      border-style: dashed;
+      opacity: 0.45;
+    }
+    .proj-card.empty:hover { transform: none; }
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .proj-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .proj-link {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      transition: color 0.15s;
+    }
+    .proj-link:hover { color: var(--accent-blue); }
+
+    .proj-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px; }
+
+    .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .proj-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-rust);
+      border: 0.5px solid var(--accent-rust);
+      border-radius: 4px;
+      padding: 1px 7px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item { margin-bottom: 1.5rem; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .exp-title {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .exp-sub { font-size: 13px; color: var(--text-muted); }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s;
+    }
+    .contact-link:hover { color: var(--accent-blue); }
+    .contact-link::before {
+      content: attr(data-prefix);
+      color: var(--accent-green);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      border-top: 0.5px solid var(--border-sub);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-base); border-bottom: 0.5px solid var(--border); padding: 1rem 1.5rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+      .nav-hamburger { display: flex; }
+      #about, section { padding: 3rem 1.25rem; }
+      h1 { font-size: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">~/portfolio</span>
+  <div class="nav-links" id="nav-links">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Открыть меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="about">
+  <p class="eyebrow">whoami</p>
+  <h1>Ваше Имя<span class="cursor"></span></h1>
+  <p class="hero-title">// backend developer · linux admin · rust enthusiast</p>
+  <p class="hero-bio">
+    Пишу на Rust, администрирую Linux-системы полтора года.
+    Интересуют надёжные, производительные backend-сервисы.
+    В поиске первой коммерческой позиции.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/ВашUsername" target="_blank" rel="noopener">github →</a>
+    <a class="btn btn-secondary" href="resume.pdf" download>скачать резюме</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">// skills</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-lang"><span class="dot dot-rust"></span>Rust</div>
+      <div class="skill-desc">ownership, borrowing, async/await, cargo, actix-web / axum</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lang"><span class="dot dot-linux"></span>Linux</div>
+      <div class="skill-desc">systemd, сети, пакетные менеджеры, права, мониторинг</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lang"><span class="dot dot-python"></span>Python</div>
+      <div class="skill-desc">скрипты, автоматизация задач</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lang"><span class="dot dot-c"></span>C / C++</div>
+      <div class="skill-desc">базовое знание, низкоуровневый код</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lang"><span class="dot dot-bash"></span>Bash</div>
+      <div class="skill-desc">скрипты, cron, pipeline-автоматизация</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lang"><span class="dot dot-git"></span>Git</div>
+      <div class="skill-desc">ежедневное использование, GitHub</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">// projects</p>
+  <div class="projects-grid">
+
+    <!-- Пример заполненной карточки — замените на свои проекты -->
+    <!--
+    <div class="proj-card">
+      <div class="proj-top">
+        <span class="proj-title">my-project</span>
+        <a class="proj-link" href="https://github.com/..." target="_blank" rel="noopener">github ↗</a>
+      </div>
+      <p class="proj-desc">Описание проекта — что делает, зачем, какую проблему решает.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">rust</span>
+        <span class="proj-tag">linux</span>
+      </div>
+    </div>
+    -->
+
+    <div class="proj-card empty">
+      <div class="proj-title">скоро...</div>
+      <p class="proj-desc">здесь появится первый проект на Rust</p>
+      <div class="proj-tags"><span class="proj-tag">rust</span></div>
+    </div>
+
+    <div class="proj-card empty">
+      <div class="proj-title">скоро...</div>
+      <p class="proj-desc">linux-утилита или backend-сервис</p>
+      <div class="proj-tags"><span class="proj-tag">rust</span><span class="proj-tag">linux</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">// experience</p>
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-title">самообразование — backend & linux</span>
+      <span class="exp-date">2023 — наст. время</span>
+    </div>
+    <p class="exp-sub">
+      Полтора года практического изучения Linux-администрирования и системного программирования на Rust.
+      Базовые знания C, C++ и Python. Изучение архитектуры backend-сервисов.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">// contact</p>
+  <div class="contact-grid">
+    <a class="contact-link" data-prefix="git: " href="https://github.com/vladislavpankov" target="_blank" rel="noopener">github.com/vladislavpankov</a>
+    <a class="contact-link" data-prefix="@ " href="mailto:email@example.com">foolz.vsp@gmail.com</a>
+    <a class="contact-link" data-prefix="tg: " href="https://t.me/vpmeta" target="_blank" rel="noopener">@vpmeta</a>
+  </div>
+</section>
+
+<footer>
+  built with care &middot; no frameworks &middot; just html &mdash; &copy; <span id="year"></span>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+
+</body>
+</html>
